@@ -1,0 +1,14 @@
+.app {
+  position: relative;
+  padding-bottom: 2rem;
+  overflow-x: hidden;
+}
+
+.world-picker-fallback {
+  min-height: 360px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-weight: 700;
+}

@@ -1,0 +1,89 @@
+.experience {
+  padding: 3rem clamp(1rem, 4vw, 1.5rem) 4rem;
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.experience__title {
+  font-size: clamp(2rem, 8vw, 4rem);
+  margin-bottom: 1.75rem;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.experience__card {
+  position: relative;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.55);
+  overflow: hidden;
+}
+
+.experience__glow {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  right: -40px;
+  top: -60px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124, 92, 255, 0.35), transparent 70%);
+  pointer-events: none;
+}
+
+.experience__period {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+  position: relative;
+}
+
+.experience__card h3 {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  margin-bottom: 0.85rem;
+  position: relative;
+}
+
+.experience__card h3 span {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.experience__card p {
+  color: var(--muted);
+  line-height: 1.55;
+  max-width: 36rem;
+  position: relative;
+  margin-bottom: 1.25rem;
+}
+
+.experience__card a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--violet) 45%, transparent);
+  text-underline-offset: 0.15em;
+}
+
+.experience__card a:hover {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-decoration: none;
+}
+
+.experience__link {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 700;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

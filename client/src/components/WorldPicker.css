@@ -1,0 +1,365 @@
+.world-picker {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem clamp(1rem, 4vw, 1.5rem) 5rem;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+.world-picker__head {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  padding-inline: 0.25rem;
+}
+
+.world-picker__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: clamp(1.85rem, 6.5vw, 3.75rem);
+  line-height: 1.05;
+  margin-bottom: 0.75rem;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  max-width: 100%;
+}
+
+.world-picker__spark {
+  font-size: 0.45em;
+  background: none;
+  -webkit-background-clip: unset;
+  background-clip: unset;
+  color: var(--violet);
+  animation: spark 2.4s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.world-picker__spark:last-child {
+  animation-delay: 1.2s;
+}
+
+@keyframes spark {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.25) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+.world-picker__sub {
+  color: var(--muted);
+  font-size: clamp(0.92rem, 2.5vw, 1.05rem);
+  max-width: 32rem;
+  margin: 0 auto;
+  line-height: 1.55;
+  padding-inline: 0.25rem;
+}
+
+.world-picker__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem 1.25rem;
+  width: 100%;
+  min-width: 0;
+}
+
+@media (min-width: 700px) and (max-width: 1023px) {
+  .world-picker__grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .world-picker__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem 1.25rem;
+    max-width: none;
+    align-items: stretch;
+  }
+}
+
+/* No white card — only organic puddle */
+.world-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  isolation: isolate;
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+/* Ribbon bookmark hanging from the top */
+.world-card__bookmark {
+  position: absolute;
+  top: -0.35rem;
+  right: 1.1rem;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  min-width: 2.4rem;
+  max-width: 3.4rem;
+  padding: 0.55rem 0.35rem 1.15rem;
+  background: linear-gradient(180deg, var(--w-accent), var(--w-accent-end));
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.15;
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--w-accent) 35%, transparent);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), 50% 100%, 0 calc(100% - 12px));
+  pointer-events: none;
+}
+
+.world-card__bookmark--tall {
+  max-width: 4.4rem;
+  min-width: 3.2rem;
+  padding-bottom: 1.4rem;
+  font-size: 0.58rem;
+}
+
+.world-card__bookmark-icon {
+  font-size: 0.85rem;
+  letter-spacing: 0;
+  line-height: 1;
+  margin-bottom: 0.1rem;
+}
+
+.world-card__bookmark-label {
+  writing-mode: horizontal-tb;
+}
+
+.world-card__bookmark-detail {
+  margin-top: 0.15rem;
+  font-size: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  opacity: 0.92;
+  line-height: 1.2;
+}
+
+.world-card__puddle {
+  position: absolute;
+  inset: -4% -2% -2%;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 38%,
+    color-mix(in srgb, var(--w-accent) 28%, #ffffff),
+    color-mix(in srgb, var(--w-accent-end) 16%, transparent) 55%,
+    transparent 72%
+  );
+  border: 2px solid color-mix(in srgb, var(--w-accent) 18%, transparent);
+  opacity: 0.75;
+  transition:
+    opacity 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+/* Unique blob shapes per world */
+.world-card--1 .world-card__puddle {
+  border-radius: 58% 42% 48% 52% / 48% 55% 45% 52%;
+}
+
+.world-card--2 .world-card__puddle {
+  border-radius: 45% 55% 52% 48% / 55% 42% 58% 45%;
+}
+
+.world-card--3 .world-card__puddle {
+  border-radius: 52% 48% 42% 58% / 45% 58% 42% 55%;
+}
+
+.world-card:hover .world-card__puddle,
+.world-card.is-active .world-card__puddle {
+  opacity: 1;
+  border-color: rgba(255, 255, 255, 0.95);
+  background: radial-gradient(
+    ellipse at 50% 38%,
+    color-mix(in srgb, var(--w-accent) 38%, #ffffff),
+    color-mix(in srgb, var(--w-accent-end) 22%, #ffffff) 50%,
+    color-mix(in srgb, var(--w-accent) 10%, transparent) 75%
+  );
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.65),
+    0 18px 48px color-mix(in srgb, var(--w-accent) 28%, transparent);
+}
+
+.world-card__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 1rem 1.35rem;
+}
+
+.world-card__visual {
+  position: relative;
+  width: 100%;
+  height: clamp(170px, 44vw, 210px);
+  display: grid;
+  place-items: center;
+}
+
+.world-card__stage,
+.world-card__art-btn {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.world-card__art-btn {
+  display: grid;
+  place-items: center;
+  padding: 0.25rem 0.4rem;
+  cursor: pointer;
+}
+
+.world-card__art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  user-select: none;
+  pointer-events: none;
+  filter: drop-shadow(0 14px 24px rgba(91, 74, 138, 0.2));
+  will-change: transform;
+}
+
+.world-card__spark {
+  position: absolute;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--w-accent), var(--w-accent-end));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--w-accent) 60%, transparent);
+  pointer-events: none;
+  animation: world-spark 2.8s ease-in-out infinite;
+}
+
+.world-card__spark--a {
+  top: 14%;
+  right: 18%;
+}
+
+.world-card__spark--b {
+  top: 28%;
+  left: 16%;
+  width: 0.32rem;
+  height: 0.32rem;
+  animation-delay: 1.1s;
+}
+
+@keyframes world-spark {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.8) translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25) translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world-card__spark {
+    animation: none;
+    opacity: 0.5;
+  }
+}
+
+.world-card__body {
+  padding: 0.65rem 0.5rem 0.15rem;
+  text-align: center;
+  min-width: 0;
+}
+
+.world-card__body h3 {
+  font-size: clamp(1.2rem, 3.5vw, 1.4rem);
+  margin-bottom: 0.4rem;
+  background: linear-gradient(135deg, var(--w-accent), var(--w-accent-end));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.world-card__body p {
+  color: var(--muted);
+  font-size: clamp(0.85rem, 2.4vw, 0.92rem);
+  line-height: 1.45;
+  margin-bottom: 0.9rem;
+  min-height: 0;
+}
+
+.world-card__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1.1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid color-mix(in srgb, var(--w-accent) 35%, transparent);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--ink);
+  box-shadow: 0 8px 20px rgba(124, 92, 255, 0.1);
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.world-card__cta:hover {
+  transform: translateY(-2px);
+  background: var(--gradient);
+  color: #fff;
+  border-color: transparent;
+}
+
+.world-picker__foot {
+  text-align: center;
+  margin: 1.75rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding-inline: 0.5rem;
+}
+
+@media (max-width: 480px) {
+  .world-picker {
+    padding-top: 1.75rem;
+  }
+
+  .world-card__visual {
+    height: 155px;
+  }
+}
