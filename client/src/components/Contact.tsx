@@ -77,7 +77,7 @@ export function Contact() {
           </button>
         </form>
 
-        {status === 'ok' && <p className="contact__status is-ok">Got it — talk soon.</p>}
+        {status === 'ok' && <p className="contact__status is-ok">Got it. Talk soon.</p>}
         {status === 'err' && <p className="contact__status is-err">{error}</p>}
 
         <div className="contact__links">

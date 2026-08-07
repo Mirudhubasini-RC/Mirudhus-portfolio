@@ -1,4 +1,4 @@
-export type WorldId = 'datawise' | 'tickertrend' | 'support'
+export type WorldId = 'datawise' | 'tickertrend' | 'support' | 'midna'
 
 export interface World {
   id: WorldId
@@ -9,7 +9,7 @@ export interface World {
   summary: string
   highlights: string[]
   stack: string[]
-  shape: 'lineage' | 'chart' | 'bot'
+  shape: 'lineage' | 'chart' | 'bot' | 'design'
   accent: string
   accentEnd: string
   /** Optional puddle illustration (PNG with transparency) */
@@ -33,14 +33,14 @@ export const worlds: World[] = [
   {
     id: 'datawise',
     label: 'Datawise',
-    tagline: 'Schema breakage intelligence — site & product UI',
+    tagline: 'Schema breakage intelligence. Site and product UI.',
     blurb: 'Marketing site and product app for schema protection, lineage, and data teams.',
     role: '**Founding Engineer** · Contract',
     summary:
-      'As **Founding Engineer**, fully built the marketing website at trydatawise.com and the product app UI — lineage, dashboards, billing, and connectors — with the APIs and ingestion behind them.',
+      'As **Founding Engineer**, I built the marketing website at trydatawise.com and the product app UI: lineage, dashboards, billing, and connectors, with the APIs and ingestion behind them.',
     highlights: [
-      'Fully built the marketing website (trydatawise.com)',
-      'Product app frontend — lineage, dashboards, billing & connectors',
+      'Built the marketing website (trydatawise.com)',
+      'Product app frontend: lineage, dashboards, billing & connectors',
       'Backend APIs for data lineage & dashboard analytics',
       'Ingestion for Snowflake, BigQuery, Tableau, PostgreSQL, and dbt',
       'Schema detection, mitigation handling, severity triage',
@@ -58,13 +58,36 @@ export const worlds: World[] = [
     bookmark: { label: 'Work', icon: '◆' },
   },
   {
+    id: 'midna',
+    label: 'Midna',
+    tagline: 'Member portal for genetic counseling ops',
+    blurb: 'UI revamp and backend for Midna Global on KynderYou.',
+    role: 'Full-stack · Contract · Remote',
+    summary:
+      'Led the full UI revamp and built the backend for **Midna Global**, used by MLAs, mentors, and head-office staff. React + TypeScript on the front, FastAPI behind it: auth, profiles, and a live dashboard.',
+    highlights: [
+      'Full UI revamp of the product (React + TypeScript)',
+      'Backend API for auth, login, and session handling',
+      'Profile management: details, avatar upload, certifications',
+      'Live dashboard with KPIs, notices, and top performers',
+      'Product surface for scans, billing, and network ops',
+      'Mobile-friendly layout with clear empty states',
+    ],
+    stack: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'JWT'],
+    shape: 'design',
+    accent: '#E879A9',
+    accentEnd: '#7C5CFF',
+    image: 'midna',
+    bookmark: { label: 'Build', icon: '◇' },
+  },
+  {
     id: 'tickertrend',
     label: 'TickerTrend',
-    tagline: 'Stock closing price prediction — Best Paper',
-    blurb: 'Ride markets and momentum — ML forecasting that won Best Paper at PSG.',
+    tagline: 'Stock closing price prediction. Best Paper.',
+    blurb: 'ML forecasting for stock closes. Best Paper at PSG.',
     role: 'ML · Time series',
     summary:
-      'Predicted stock closing prices with LSTM-ARO and ARIMA-GARCH, trained on Alpha Vantage history — and won **Best Paper** (First Prize) at the 4th National Research Conclave 2025, PSG.',
+      'Built models to predict stock closing prices with LSTM-ARO and ARIMA-GARCH on Alpha Vantage data. Won **Best Paper** (First Prize) at the 4th National Research Conclave 2025, PSG.',
     highlights: [
       'LSTM-ARO & ARIMA-GARCH forecasting models',
       'Alpha Vantage historical data pipeline',
@@ -76,16 +99,20 @@ export const worlds: World[] = [
     accent: '#5B8CFF',
     accentEnd: '#A78BFA',
     image: 'tickertrend',
+    url: 'https://ticker-trend.onrender.com/',
+    urlLabel: 'ticker-trend.onrender.com',
+    previewImage: 'tickertrend-site',
+    previewCaption: 'Live app',
     bookmark: { label: 'Best Paper', icon: '★', detail: 'National Research Conclave' },
   },
   {
     id: 'support',
     label: 'Support Bot',
     tagline: 'Retail analytics that answers back',
-    blurb: 'Your AI sidekick for retail Q&A — SQL, NLP, and a friendly PWA.',
+    blurb: 'A PWA chatbot for retail Q&A, powered by SQL and NLP.',
     role: 'Full-stack PWA',
     summary:
-      'Progressive web app with a chatbot that mixes SQL data and NLP so retail teams can ask about sales and products in plain language — powered by Flask, MySQL, and GPT-Neo.',
+      'Built a PWA chatbot so retail teams can ask about sales and products in plain language. SQL plus NLP under the hood, with Flask, MySQL, and GPT-Neo.',
     highlights: [
       'React PWA for customer support queries',
       'SQL + NLP chatbot for sales & product Q&A',
@@ -100,12 +127,37 @@ export const worlds: World[] = [
   },
 ]
 
-export const experience = {
-  title: 'Founding Engineer',
-  company: 'Datawise',
-  period: 'Jul 2025 – Jun 2026',
-  type: 'Contract · Remote',
-}
+export const experience: {
+  title: string
+  company: string
+  companyNote?: string
+  period: string
+  type: string
+  summary: string
+  href?: string
+  linkLabel: string
+}[] = [
+  {
+    title: 'Founding Engineer',
+    company: 'Datawise',
+    period: 'Jul 2025 – Jun 2026',
+    type: 'Contract · Remote',
+    summary:
+      'Built the marketing site and product app: lineage, dashboards, billing, connectors, plus the APIs and workflows behind them.',
+    href: 'https://www.trydatawise.com/',
+    linkLabel: 'Open the Datawise world →',
+  },
+  {
+    title: 'Full-stack Engineer',
+    company: 'Midna',
+    companyNote: 'KynderYou',
+    period: 'Jun 2026 – Present',
+    type: 'Contract · Remote',
+    summary:
+      'Revamping Midna Global, a genetic counseling member portal. New React UI and FastAPI backend for auth, profiles, and a live dashboard.',
+    linkLabel: 'Open the Midna world →',
+  },
+]
 
 export const education = [
   {

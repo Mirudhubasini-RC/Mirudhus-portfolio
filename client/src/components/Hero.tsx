@@ -45,10 +45,10 @@ export function Hero({ onEnter }: Props) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.2 }}
           >
-            I craft polished{' '}
+            I build{' '}
             <span className="text-accent">web experiences</span> with{' '}
-            <span className="text-accent">React &amp; TypeScript</span> — and I ship
-            the software behind them too:{' '}
+            <span className="text-accent">React &amp; TypeScript</span>. I also ship
+            the software behind them:{' '}
             <span className="text-accent">APIs</span>, data workflows, and product
             features end to end.
           </motion.p>
@@ -80,28 +80,18 @@ export function Hero({ onEnter }: Props) {
         <div className="hero__stage">
           <motion.div
             className="hero__avatar-wrap"
-            initial={{ x: '78%', opacity: 0, rotate: 4, y: -18 }}
-            animate={{
-              x: ['78%', '42%', '42%', '-6%'],
-              opacity: [0, 0.55, 0.55, 1],
-              rotate: [4, 1, 1, -7],
-              y: [-18, -22, -22, -28],
-            }}
+            initial={{ x: '55%', opacity: 0, rotate: 4 }}
+            animate={{ x: '-6%', opacity: 1, rotate: -7 }}
             transition={{
-              duration: 5.2,
-              times: [0, 0.38, 0.52, 1],
-              ease: [
-                [0.33, 0, 0.2, 1],
-                'linear',
-                [0.22, 1, 0.36, 1],
-              ],
-              delay: 0.5,
+              duration: 2.6,
+              ease: [0.22, 1, 0.36, 1],
+              delay: 0.3,
             }}
           >
             <img
               className="hero__avatar"
               src={avatar}
-              alt="Mirudhubasini RC — Web developer crafting interfaces"
+              alt="Mirudhubasini RC, web developer"
               draggable={false}
             />
           </motion.div>

@@ -14,27 +14,40 @@ export function Experience() {
         <p className="eyebrow">Path so far</p>
         <h2 className="experience__title">Experience</h2>
 
-        <article className="experience__card">
-          <div className="experience__glow" aria-hidden />
-          <p className="experience__period">
-            {experience.period} · {experience.type}
-          </p>
-          <h3>
-            {experience.title}
-            <span> @ {experience.company}</span>
-          </h3>
-          <p>
-            Fully built the{' '}
-            <a href="https://www.trydatawise.com/" target="_blank" rel="noreferrer">
-              Datawise
-            </a>{' '}
-            marketing site and product app — lineage, dashboards, billing,
-            connectors — plus the APIs and workflows behind them.
-          </p>
-          <a href="#worlds" className="experience__link">
-            Open the Datawise world →
-          </a>
-        </article>
+        <div className="experience__list">
+          {experience.map((job) => {
+            const companyLabel = job.companyNote
+              ? `${job.company} · ${job.companyNote}`
+              : job.company
+
+            return (
+              <article key={job.company} className="experience__card">
+                <div className="experience__glow" aria-hidden />
+                <p className="experience__period">
+                  {job.period} · {job.type}
+                </p>
+                <h3>
+                  {job.title}
+                  <span>
+                    {' '}
+                    @{' '}
+                    {job.href ? (
+                      <a href={job.href} target="_blank" rel="noreferrer">
+                        {companyLabel}
+                      </a>
+                    ) : (
+                      companyLabel
+                    )}
+                  </span>
+                </h3>
+                <p>{job.summary}</p>
+                <a href="#worlds" className="experience__link">
+                  {job.linkLabel}
+                </a>
+              </article>
+            )
+          })}
+        </div>
       </motion.div>
     </section>
   )

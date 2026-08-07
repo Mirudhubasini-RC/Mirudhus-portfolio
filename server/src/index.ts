@@ -31,7 +31,7 @@ app.post('/api/contact', (req, res) => {
 
   // Log locally; wire SMTP via env when ready
   console.log('[contact]', { name, email, message })
-  res.json({ ok: true, message: 'Thanks — I’ll get back to you soon.' })
+  res.json({ ok: true, message: 'Thanks. I’ll get back to you soon.' })
 })
 
 app.listen(PORT, () => {

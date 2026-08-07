@@ -1,12 +1,14 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import type { CSSProperties } from 'react'
 import datawiseSitePreview from '../assets/datawise-site.png'
+import tickertrendSitePreview from '../assets/tickertrend-site.png'
 import type { World } from '../data/content'
 import { accentText } from '../utils/accentText'
 import './WorldDetail.css'
 
 const previewImages: Record<string, string> = {
   'datawise-site': datawiseSitePreview,
+  'tickertrend-site': tickertrendSitePreview,
 }
 
 type Props = {

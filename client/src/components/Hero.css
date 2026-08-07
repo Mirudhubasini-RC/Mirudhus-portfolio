@@ -197,7 +197,7 @@
   z-index: 0;
 }
 
-/* Hide-and-seek: peeks from the right edge, pauses, then eases out */
+/* Comes in once from the right, then stays */
 .hero__avatar-wrap {
   position: relative;
   z-index: 1;
@@ -207,7 +207,7 @@
   margin-top: -2.5rem;
   transform-origin: right center;
   filter: drop-shadow(0 22px 40px rgba(91, 74, 138, 0.22));
-  will-change: transform, opacity;
+  will-change: transform;
 }
 
 .hero__avatar {
@@ -218,16 +218,12 @@
   object-fit: contain;
   object-position: right center;
   user-select: none;
-  animation: hero-tilt-float 6s ease-in-out 5.8s infinite;
 }
 
-@keyframes hero-tilt-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
+@media (prefers-reduced-motion: reduce) {
+  .hero__avatar-wrap {
+    transform: none !important;
+    opacity: 1 !important;
   }
 }
 

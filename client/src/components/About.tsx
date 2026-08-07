@@ -13,12 +13,14 @@ export function About() {
         transition={{ duration: 0.55 }}
       >
         <p className="eyebrow">About</p>
-        <h2 className="about__title">Meet Mirudhubasini</h2>
+        <h2 className="about__title">
+          Meet <span className="text-accent">Mirudhubasini</span>
+        </h2>
         <p className="about__bio">
-          Web developer first — I design and build interfaces people enjoy using.
-          I also wear the software-engineer hat when products need APIs, data
-          workflows, and full-stack delivery. Happiest when the UI and the system
-          behind it feel like one story.
+          <span className="text-accent">Web developer</span> first. I design and
+          build interfaces people enjoy using. When a product needs APIs, data
+          work, or full-stack delivery, I do that too. I like when the UI and the
+          system behind it feel like one piece.
         </p>
 
         <div className="about__grid">

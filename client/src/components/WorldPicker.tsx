@@ -2,12 +2,14 @@ import { motion, useReducedMotion } from 'framer-motion'
 import type { CSSProperties } from 'react'
 import botImg from '../assets/Bot.png'
 import datawiseImg from '../assets/Datawise.png'
+import midnaImg from '../assets/Midna.png'
 import tickerTrendImg from '../assets/Ticker Trend.png'
 import type { World, WorldId } from '../data/content'
 import './WorldPicker.css'
 
-const worldImages: Record<WorldId, string> = {
+const worldImages: Partial<Record<WorldId, string>> = {
   datawise: datawiseImg,
+  midna: midnaImg,
   tickertrend: tickerTrendImg,
   support: botImg,
 }
@@ -20,8 +22,12 @@ const artMotion: Record<
   }
 > = {
   datawise: {
-    idle: { y: [0, -10, 0], rotate: [0, 1.2, 0] },
+    idle: { y: [0, -6, 0], rotate: [0, 1.2, 0] },
     duration: 4.2,
+  },
+  midna: {
+    idle: { y: [0, -9, 0], rotate: [0, -1.5, 0] },
+    duration: 3.8,
   },
   tickertrend: {
     idle: { y: [0, -8, 0], rotate: [0, -2, 0], scale: [1, 1.03, 1] },
@@ -31,12 +37,6 @@ const artMotion: Record<
     idle: { y: [0, -12, 0], scale: [1, 1.045, 1] },
     duration: 3.2,
   },
-}
-
-type Props = {
-  worlds: World[]
-  activeId: WorldId | null
-  onSelect: (id: WorldId) => void
 }
 
 function WorldCard({
@@ -56,7 +56,7 @@ function WorldCard({
 
   return (
     <article
-      className={`world-card world-card--${index + 1} ${active ? 'is-active' : ''}`}
+      className={`world-card world-card--${(index % 4) + 1} world-card--${world.id} ${active ? 'is-active' : ''}`}
       style={
         {
           '--w-accent': world.accent,
@@ -93,11 +93,8 @@ function WorldCard({
             onClick={() => onSelect(world.id)}
             aria-label={`Enter ${world.label} world`}
           >
-            <motion.img
-              className="world-card__art"
-              src={art}
-              alt=""
-              draggable={false}
+            <motion.div
+              className="world-card__art-wrap"
               animate={
                 reduceMotion
                   ? undefined
@@ -115,7 +112,16 @@ function WorldCard({
                       delay: index * 0.35,
                     }
               }
-            />
+            >
+              {art && (
+                <img
+                  className="world-card__art"
+                  src={art}
+                  alt=""
+                  draggable={false}
+                />
+              )}
+            </motion.div>
             <span className="world-card__spark world-card__spark--a" aria-hidden />
             <span className="world-card__spark world-card__spark--b" aria-hidden />
           </button>
@@ -148,8 +154,7 @@ export function WorldPicker({ worlds, activeId, onSelect }: Props) {
           </span>
         </h2>
         <p className="world-picker__sub">
-          Three interactive worlds. Each one a different side of what I build. Click one
-          to dive in.
+          Four worlds. Different sides of what I build. Pick one to dig in.
         </p>
       </div>
 
@@ -165,9 +170,7 @@ export function WorldPicker({ worlds, activeId, onSelect }: Props) {
         ))}
       </div>
 
-      <p className="world-picker__foot">
-        Each world is interactive — hover, click, explore.
-      </p>
+      <p className="world-picker__foot">Hover, click, explore.</p>
     </section>
   )
 }

@@ -13,6 +13,11 @@
   word-break: break-word;
 }
 
+.experience__list {
+  display: grid;
+  gap: 1.25rem;
+}
+
 .experience__card {
   position: relative;
   padding: clamp(1.5rem, 4vw, 2.5rem);
@@ -20,6 +25,10 @@
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.55);
   overflow: hidden;
+}
+
+.experience__card:nth-child(2) .experience__glow {
+  background: radial-gradient(circle, rgba(232, 121, 169, 0.35), transparent 70%);
 }
 
 .experience__glow {
@@ -52,6 +61,17 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+.experience__card h3 span a {
+  background: inherit;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--violet) 40%, transparent);
+  text-underline-offset: 0.12em;
 }
 
 .experience__card p {
