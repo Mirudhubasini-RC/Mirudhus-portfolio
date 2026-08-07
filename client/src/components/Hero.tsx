@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import avatar from '../assets/Avatar3.png'
+import { contact } from '../data/content'
 import './Hero.css'
 
 type Props = {
@@ -19,6 +20,14 @@ export function Hero({ onEnter }: Props) {
             <span className="hero__availability-dot" aria-hidden />
             Open to work
           </span>
+          <a
+            className="hero__top-link"
+            href={contact.resume}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Resume
+          </a>
           <a className="hero__top-link" href="#contact">
             Say hi
           </a>
@@ -68,6 +77,14 @@ export function Hero({ onEnter }: Props) {
             <button type="button" className="btn-primary" onClick={onEnter}>
               See my work
             </button>
+            <a
+              className="btn-ghost"
+              href={contact.resume}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Resume
+            </a>
             <a className="btn-ghost" href="#contact">
               Say hi
             </a>

@@ -217,6 +217,12 @@
   color: transparent;
 }
 
+.world-detail a.text-accent--link {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--w-accent) 50%, transparent);
+  text-underline-offset: 0.15em;
+}
+
 /* Compact site preview — sits on the right */
 .site-preview {
   display: block;

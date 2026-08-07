@@ -115,7 +115,7 @@ export const worlds: World[] = [
     blurb: 'Ask about sales and products in plain language. Built for retail shop owners.',
     role: 'React PWA · NL→SQL',
     summary:
-      'Built **RetailAsk** for retail shop owners. A React PWA that answers sales and product questions in plain language. Flask API, MySQL, and Hugging Face Qwen2.5-Coder turn questions into SQL, with an explainable AI pipeline so you can see how the answer was produced.',
+      'Built [RetailAsk](https://retailask.onrender.com/) for retail shop owners. A React PWA that answers sales and product questions in plain language. Flask API, MySQL, and Hugging Face Qwen2.5-Coder turn questions into SQL, with an explainable AI pipeline so you can see how the answer was produced.',
     highlights: [
       'React progressive web app for retail Q&A',
       'NL→SQL with Hugging Face Qwen2.5-Coder',
@@ -162,7 +162,7 @@ export const experience: {
     title: 'Full-stack Engineer',
     company: 'Midna',
     companyNote: 'KynderYou',
-    period: 'Jun 2026 – Present',
+    period: 'Jul 2026 – Present',
     type: 'Contract · Remote',
     summary:
       'Revamping Midna Global, a genetic counseling member portal. New React UI and FastAPI backend for auth, profiles, and a live dashboard.',
@@ -195,6 +195,7 @@ export const skills = {
 
 export const contact = {
   email: 'mirudhu2809@gmail.com',
-  phone: '+91 9498319522',
   linkedin: 'https://www.linkedin.com/in/mirudhubasini-rc-bb95b7211/',
+  resume:
+    'https://drive.google.com/file/d/1SyXJCA49dSesM0yT_ZwGHNkuEk9Hbunu/view?usp=sharing',
 }

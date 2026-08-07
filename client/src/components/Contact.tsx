@@ -22,10 +22,12 @@ export function Contact() {
           <a className="contact__cta" href={`mailto:${contact.email}`}>
             Email me
           </a>
+          <a href={contact.resume} target="_blank" rel="noreferrer">
+            Resume
+          </a>
           <a href={contact.linkedin} target="_blank" rel="noreferrer">
             LinkedIn
           </a>
-          <a href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a>
         </div>
       </motion.div>
     </section>

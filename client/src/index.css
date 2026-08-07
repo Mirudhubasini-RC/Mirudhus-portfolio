@@ -35,6 +35,16 @@
   font-weight: 600;
 }
 
+a.text-accent--link {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--violet) 45%, transparent);
+  text-underline-offset: 0.15em;
+}
+
+a.text-accent--link:hover {
+  text-decoration-thickness: 2px;
+}
+
 *,
 *::before,
 *::after {
