@@ -196,6 +196,5 @@ export const skills = {
 export const contact = {
   email: 'mirudhu2809@gmail.com',
   linkedin: 'https://www.linkedin.com/in/mirudhubasini-rc-bb95b7211/',
-  resume:
-    'https://drive.google.com/file/d/1SyXJCA49dSesM0yT_ZwGHNkuEk9Hbunu/view?usp=sharing',
+  resume: '/Mirudhubasini-RC-Resume.pdf',
 }
