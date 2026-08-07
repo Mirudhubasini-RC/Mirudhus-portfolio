@@ -1,8 +1,12 @@
 import { motion } from 'framer-motion'
-import { experience } from '../data/content'
+import { experience, type WorldId } from '../data/content'
 import './Experience.css'
 
-export function Experience() {
+type Props = {
+  onOpenWorld: (id: WorldId) => void
+}
+
+export function Experience({ onOpenWorld }: Props) {
   return (
     <section className="experience" id="experience">
       <motion.div
@@ -41,9 +45,13 @@ export function Experience() {
                   </span>
                 </h3>
                 <p>{job.summary}</p>
-                <a href="#worlds" className="experience__link">
+                <button
+                  type="button"
+                  className="experience__link"
+                  onClick={() => onOpenWorld(job.worldId)}
+                >
                   {job.linkLabel}
-                </a>
+                </button>
               </article>
             )
           })}

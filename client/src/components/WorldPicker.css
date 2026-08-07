@@ -5,6 +5,7 @@
   padding: 2.5rem clamp(1rem, 4vw, 1.5rem) 5rem;
   box-sizing: border-box;
   overflow: visible;
+  scroll-margin-top: 1.25rem;
 }
 
 .world-picker__head {
@@ -235,7 +236,8 @@
   height: clamp(150px, 38vw, 190px);
   display: grid;
   place-items: center;
-  overflow: hidden;
+  overflow: visible;
+  margin-bottom: 0.35rem;
 }
 
 .world-card__stage,
@@ -273,22 +275,28 @@
 }
 
 /* Datawise art is denser — keep it smaller so it doesn’t cover the title */
+/* Dense art stays smaller so it doesn’t cover the title */
 .world-card--datawise .world-card__art {
-  width: 88%;
-  max-height: 92%;
-  object-position: center 40%;
-}
-
-.world-card--midna .world-card__art {
-  width: 90%;
-  max-height: 94%;
+  width: 82%;
+  max-height: 88%;
   object-position: center center;
 }
 
-.world-card--tickertrend .world-card__art,
+.world-card--midna .world-card__art {
+  width: 84%;
+  max-height: 90%;
+  object-position: center center;
+}
+
+.world-card--tickertrend .world-card__art {
+  width: 78%;
+  max-height: 86%;
+  object-position: center center;
+}
+
 .world-card--support .world-card__art {
-  width: 92%;
-  max-height: 95%;
+  width: 88%;
+  max-height: 92%;
 }
 
 .world-card__spark {
@@ -337,15 +345,10 @@
 .world-card__body {
   position: relative;
   z-index: 2;
-  padding: 0.85rem 0.5rem 0.15rem;
+  padding: 0.55rem 0.5rem 0.15rem;
   text-align: center;
   min-width: 0;
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    color-mix(in srgb, #f4f2fb 55%, transparent) 18%,
-    transparent 100%
-  );
+  background: none;
 }
 
 .world-card__body h3 {

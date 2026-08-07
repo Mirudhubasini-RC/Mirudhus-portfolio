@@ -30,13 +30,19 @@ const artMotion: Record<
     duration: 3.8,
   },
   tickertrend: {
-    idle: { y: [0, -8, 0], rotate: [0, -2, 0], scale: [1, 1.03, 1] },
+    idle: { y: [0, -5, 0], rotate: [0, -1.5, 0], scale: [1, 1.02, 1] },
     duration: 3.6,
   },
   support: {
     idle: { y: [0, -12, 0], scale: [1, 1.045, 1] },
     duration: 3.2,
   },
+}
+
+type Props = {
+  worlds: World[]
+  activeId: WorldId | null
+  onSelect: (id: WorldId) => void
 }
 
 function WorldCard({

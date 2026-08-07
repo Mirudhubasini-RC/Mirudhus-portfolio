@@ -78,7 +78,10 @@ export const worlds: World[] = [
     accent: '#E879A9',
     accentEnd: '#7C5CFF',
     image: 'midna',
-    bookmark: { label: 'Build', icon: '◇' },
+    previewImage: 'midna-site',
+    previewCaption: 'Internal app',
+    urlLabel: 'Office app',
+    bookmark: { label: 'Work', icon: '◆' },
   },
   {
     id: 'tickertrend',
@@ -107,22 +110,28 @@ export const worlds: World[] = [
   },
   {
     id: 'support',
-    label: 'Support Bot',
-    tagline: 'Retail analytics that answers back',
-    blurb: 'A PWA chatbot for retail Q&A, powered by SQL and NLP.',
-    role: 'Full-stack PWA',
+    label: 'RetailAsk',
+    tagline: 'Retail analytics assistant',
+    blurb: 'Ask about sales and products in plain language. Built for retail shop owners.',
+    role: 'React PWA · NL→SQL',
     summary:
-      'Built a PWA chatbot so retail teams can ask about sales and products in plain language. SQL plus NLP under the hood, with Flask, MySQL, and GPT-Neo.',
+      'Built **RetailAsk** for retail shop owners. A React PWA that answers sales and product questions in plain language. Flask API, MySQL, and Hugging Face Qwen2.5-Coder turn questions into SQL, with an explainable AI pipeline so you can see how the answer was produced.',
     highlights: [
-      'React PWA for customer support queries',
-      'SQL + NLP chatbot for sales & product Q&A',
-      'Flask API bridging MySQL and GPT-Neo',
+      'React progressive web app for retail Q&A',
+      'NL→SQL with Hugging Face Qwen2.5-Coder',
+      'Flask REST API over MySQL sales & product data',
+      'AI Pipeline panel: question → SQL → query result',
+      'Structured logging for model and database steps',
     ],
-    stack: ['React', 'Flask', 'MySQL', 'NLP'],
+    stack: ['React', 'PWA', 'Flask', 'MySQL', 'Qwen'],
     shape: 'bot',
     accent: '#A78BFA',
     accentEnd: '#7C5CFF',
     image: 'bot',
+    url: 'https://retailask.onrender.com/',
+    urlLabel: 'retailask.onrender.com',
+    previewImage: 'retailask-site',
+    previewCaption: 'Live app',
     bookmark: { label: 'Chat', icon: '◎' },
   },
 ]
@@ -136,6 +145,7 @@ export const experience: {
   summary: string
   href?: string
   linkLabel: string
+  worldId: WorldId
 }[] = [
   {
     title: 'Founding Engineer',
@@ -146,6 +156,7 @@ export const experience: {
       'Built the marketing site and product app: lineage, dashboards, billing, connectors, plus the APIs and workflows behind them.',
     href: 'https://www.trydatawise.com/',
     linkLabel: 'Open the Datawise world →',
+    worldId: 'datawise',
   },
   {
     title: 'Full-stack Engineer',
@@ -156,6 +167,7 @@ export const experience: {
     summary:
       'Revamping Midna Global, a genetic counseling member portal. New React UI and FastAPI backend for auth, profiles, and a live dashboard.',
     linkLabel: 'Open the Midna world →',
+    worldId: 'midna',
   },
 ]
 
@@ -184,6 +196,5 @@ export const skills = {
 export const contact = {
   email: 'mirudhu2809@gmail.com',
   phone: '+91 9498319522',
-  linkedin: 'https://www.linkedin.com/',
-  github: 'https://github.com/',
+  linkedin: 'https://www.linkedin.com/in/mirudhubasini-rc-bb95b7211/',
 }

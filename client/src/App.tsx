@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useMemo, useState } from 'react'
+import { lazy, Suspense, useCallback, useMemo, useRef, useState } from 'react'
 import { About } from './components/About'
 import { Contact } from './components/Contact'
 import { Experience } from './components/Experience'
@@ -12,8 +12,15 @@ const WorldPicker = lazy(() =>
   import('./components/WorldPicker').then((m) => ({ default: m.WorldPicker })),
 )
 
+function scrollToStory() {
+  const el = document.getElementById('story')
+  if (!el) return
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
 function App() {
-  const [activeId, setActiveId] = useState<WorldId | null>(null)
+  const [activeId, setActiveId] = useState<WorldId | null>('support')
+  const scrollTimers = useRef<number[]>([])
   const activeWorld = useMemo(
     () => worlds.find((w) => w.id === activeId) ?? null,
     [activeId],
@@ -21,9 +28,12 @@ function App() {
 
   const selectWorld = useCallback((id: WorldId) => {
     setActiveId(id)
-    requestAnimationFrame(() => {
-      document.getElementById('story')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    })
+    scrollTimers.current.forEach((t) => window.clearTimeout(t))
+    scrollTimers.current = [
+      window.setTimeout(scrollToStory, 0),
+      window.setTimeout(scrollToStory, 120),
+      window.setTimeout(scrollToStory, 280),
+    ]
   }, [])
 
   const enterLab = useCallback(() => {
@@ -43,7 +53,7 @@ function App() {
         <WorldPicker worlds={worlds} activeId={activeId} onSelect={selectWorld} />
       </Suspense>
       <WorldDetail world={activeWorld} onClose={() => setActiveId(null)} />
-      <Experience />
+      <Experience onOpenWorld={selectWorld} />
       <About />
       <Contact />
       <NavDock />

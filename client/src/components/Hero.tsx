@@ -9,14 +9,20 @@ type Props = {
 export function Hero({ onEnter }: Props) {
   return (
     <header className="hero" id="top">
-      <div className="hero__brand">
-        <span className="hero__planet" aria-hidden />
-        <span className="hero__brand-text">
-          Mirudhubasini <em>v1.0</em>
-        </span>
-        <a className="hero__playground" href="#about">
-          About this playground
+      <div className="hero__top">
+        <a className="hero__brand" href="#top">
+          <span className="hero__planet" aria-hidden />
+          <span className="hero__brand-text">Mirudhu.dev</span>
         </a>
+        <div className="hero__top-meta">
+          <span className="hero__availability">
+            <span className="hero__availability-dot" aria-hidden />
+            Open to work
+          </span>
+          <a className="hero__top-link" href="#contact">
+            Say hi
+          </a>
+        </div>
       </div>
 
       <div className="hero__layout">
