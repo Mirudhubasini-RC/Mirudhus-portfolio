@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import avatar from '../assets/Avatar3.png'
 import { contact } from '../data/content'
+import { Logo } from './Logo'
 import './Hero.css'
 
 type Props = {
@@ -12,7 +13,7 @@ export function Hero({ onEnter }: Props) {
     <header className="hero" id="top">
       <div className="hero__top">
         <a className="hero__brand" href="#top">
-          <span className="hero__planet" aria-hidden />
+          <Logo size={32} />
           <span className="hero__brand-text">Mirudhu.dev</span>
         </a>
         <div className="hero__top-meta">

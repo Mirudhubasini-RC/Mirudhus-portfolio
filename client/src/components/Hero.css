@@ -33,18 +33,9 @@
 .hero__brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
   color: var(--ink);
   text-decoration: none;
-}
-
-.hero__planet {
-  width: 0.95rem;
-  height: 0.95rem;
-  border-radius: 50%;
-  background: var(--gradient);
-  box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.18);
-  flex-shrink: 0;
 }
 
 .hero__brand-text {
