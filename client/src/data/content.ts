@@ -144,8 +144,8 @@ export const experience: {
   type: string
   summary: string
   href?: string
-  linkLabel: string
-  worldId: WorldId
+  linkLabel?: string
+  worldId?: WorldId
 }[] = [
   {
     title: 'Founding Engineer',
@@ -168,6 +168,15 @@ export const experience: {
       'Revamping Midna Global, a genetic counseling member portal. New React UI and FastAPI backend for auth, profiles, and a live dashboard.',
     linkLabel: 'Open the Midna world →',
     worldId: 'midna',
+  },
+  {
+    title: 'FDE 1',
+    company: 'Atrizent',
+    companyNote: 'Assurant Compass',
+    period: 'Present',
+    type: 'Ongoing',
+    summary:
+      'Assurant Compass project: building the agentic architecture and working on the validation framework for minimum price prediction models.',
   },
 ]
 

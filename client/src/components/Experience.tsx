@@ -45,13 +45,17 @@ export function Experience({ onOpenWorld }: Props) {
                   </span>
                 </h3>
                 <p>{job.summary}</p>
-                <button
-                  type="button"
-                  className="experience__link"
-                  onClick={() => onOpenWorld(job.worldId)}
-                >
-                  {job.linkLabel}
-                </button>
+                {job.worldId && job.linkLabel && (
+                  <button
+                    type="button"
+                    className="experience__link"
+                    onClick={() => {
+                      if (job.worldId) onOpenWorld(job.worldId)
+                    }}
+                  >
+                    {job.linkLabel}
+                  </button>
+                )}
               </article>
             )
           })}
