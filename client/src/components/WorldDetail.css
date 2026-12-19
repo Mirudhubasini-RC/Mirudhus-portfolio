@@ -408,3 +408,7 @@
     transform: translateY(-3px);
   }
 }
+
+.world-detail__link + .world-detail__link {
+  margin-left: 1.25rem;
+}

@@ -17,6 +17,8 @@ export interface World {
   /** Optional live project URL */
   url?: string
   urlLabel?: string
+  /** Optional source repository */
+  githubUrl?: string
   /** Screenshot preview for the live link */
   previewImage?: string
   previewCaption?: string
@@ -104,6 +106,7 @@ export const worlds: World[] = [
     image: 'tickertrend',
     url: 'https://ticker-trend.onrender.com/',
     urlLabel: 'ticker-trend.onrender.com',
+    githubUrl: 'https://github.com/Mirudhubasini-RC/Stock-Price-Prediction',
     previewImage: 'tickertrend-site',
     previewCaption: 'Live app',
     bookmark: { label: 'Best Paper', icon: '★', detail: 'National Research Conclave' },
@@ -130,6 +133,7 @@ export const worlds: World[] = [
     image: 'bot',
     url: 'https://retailask.onrender.com/',
     urlLabel: 'retailask.onrender.com',
+    githubUrl: 'https://github.com/Mirudhubasini-RC/RetailAsk',
     previewImage: 'retailask-site',
     previewCaption: 'Live app',
     bookmark: { label: 'Chat', icon: '◎' },

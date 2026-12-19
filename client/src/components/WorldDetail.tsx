@@ -195,6 +195,17 @@ export function WorldDetail({ world, onClose }: Props) {
                       {world.urlLabel ?? 'Open project'} →
                     </a>
                   )}
+
+                  {world.githubUrl && (
+                    <a
+                      className="world-detail__link"
+                      href={world.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      View on GitHub →
+                    </a>
+                  )}
                 </div>
 
                 {hasPreview && previewSrc && (
