@@ -171,12 +171,12 @@ export const experience: {
   },
   {
     title: 'FDE 1',
-    company: 'Atrizent',
-    companyNote: 'Assurant Compass',
+    company: 'Artizent Infosolutions',
+    companyNote: 'AVO Compass',
     period: 'Present',
     type: 'Ongoing',
     summary:
-      'Assurant Compass project: building the agentic architecture and working on the validation framework for minimum price prediction models.',
+      'Building the validation framework for minimum price prediction models, and orchestrating the agentic architecture end to end: min price prediction, offer clearance, and sell-through rate (STR) modelling. Each runs as its own model or deterministic approach, tied together with guardrails and edge-case handling.',
   },
 ]
 
