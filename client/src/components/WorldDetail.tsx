@@ -163,11 +163,23 @@ export function WorldDetail({ world, onClose }: Props) {
 
               <div className="world-detail__body">
                 <div className="world-detail__copy">
-                  <span className="world-detail__bookmark">
-                    {world.bookmark.icon && <span aria-hidden>{world.bookmark.icon}</span>}
-                    {world.bookmark.label}
-                    {world.bookmark.detail ? ` · ${world.bookmark.detail}` : ''}
-                  </span>
+                  <div className="world-detail__badges">
+                    <span className="world-detail__bookmark">
+                      {world.bookmark.icon && <span aria-hidden>{world.bookmark.icon}</span>}
+                      {world.bookmark.label}
+                      {world.bookmark.detail ? ` · ${world.bookmark.detail}` : ''}
+                    </span>
+                    {world.githubUrl && (
+                      <a
+                        className="world-detail__github"
+                        href={world.githubUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        View on GitHub ↗
+                      </a>
+                    )}
+                  </div>
 
                   <h2 className="world-detail__title">{world.label}</h2>
                   <p className="world-detail__tag">{accentText(world.tagline)}</p>
@@ -193,17 +205,6 @@ export function WorldDetail({ world, onClose }: Props) {
                       rel="noreferrer"
                     >
                       {world.urlLabel ?? 'Open project'} →
-                    </a>
-                  )}
-
-                  {world.githubUrl && (
-                    <a
-                      className="world-detail__link"
-                      href={world.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      View on GitHub →
                     </a>
                   )}
                 </div>
